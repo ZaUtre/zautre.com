@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Webinar registration page (/webinar/)
+   Reuses the page hero, form-card, field and card components; this file
+   only adds the two-column layout, the agenda list and the form states.
+   ========================================================================== */
+
+.webinar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .webinar-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+/* Agenda */
+.webinar-agenda {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+
+  li {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    color: var(--fg-3);
+    line-height: 1.6;
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+}
+
+.webinar-agenda__n {
+  flex-shrink: 0;
+  padding-top: 2px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+/* Form */
+.webinar-form__sub {
+  margin: -16px 0 28px;
+  color: var(--fg-3);
+}
+
+.webinar-err {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #ffb4ae;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--poor);
+}
+
+.form__note a {
+  color: var(--fg-2);
+  text-decoration: underline;
+}
+
+[data-webinar-submit]:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Honeypot: off-screen rather than display:none, so naive bots still fill it */
+.webinar-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Success / ended states */
+.webinar-done {
+  text-align: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  .form-card__title {
+    margin-bottom: 12px;
+  }
+
+  p {
+    max-width: 420px;
+    margin: 0 auto;
+    color: var(--fg-3);
+  }
+
+  a {
+    color: var(--accent);
+  }
+}
+
+.form-card[hidden] {
+  display: none;
+}
+
+.webinar-done__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  color: var(--accent-2);
+}
