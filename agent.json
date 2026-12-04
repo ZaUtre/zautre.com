@@ -1,0 +1,96 @@
+---
+layout: null
+permalink: /agent.json
+sitemap: false
+---
+{%- comment -%}
+  Manifest for AI assistants. Company facts come from _config.yml (the same
+  values contact.md prints). "languages" is the language the site is published
+  in, see <html lang> in _layouts/default.html.
+{%- endcomment -%}
+{
+  "name": {{ site.title | jsonify }},
+  "tagline": {{ site.tagline | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "contact": {
+    "email": {{ site.email | jsonify }},
+    "phone": {{ site.phone | jsonify }},
+    "address": {{ site.address | jsonify }},
+    "contact_page": {{ "/contact/" | absolute_url | jsonify }},
+    "profiles": {{ site.social.links | jsonify }}
+  },
+  "locations": [
+    { "type": "office", "address": {{ site.address | jsonify }} }
+  ],
+  "languages": ["en"],
+  "updated": {{ site.time | date_to_xmlschema | jsonify }},
+  "endpoints": [
+    {
+      "name": "services",
+      "url": {{ "/agent/services.json" | absolute_url | jsonify }},
+      "type": "application/json",
+      "description": "Every service offered, in the order shown on the services page.",
+      "fields": {
+        "updated": "When the site was last built (ISO 8601).",
+        "source": "The human-readable page this data mirrors.",
+        "services[].title": "Service name.",
+        "services[].subtitle": "Subtitle shown on the service page.",
+        "services[].summary": "One-line summary shown on the services listing.",
+        "services[].description": "Longer description of the service.",
+        "services[].benefits": "Benefits listed on the service page.",
+        "services[].technologies": "Technologies listed on the service page.",
+        "services[].url": "Service page."
+      }
+    },
+    {
+      "name": "projects",
+      "url": {{ "/agent/projects.json" | absolute_url | jsonify }},
+      "type": "application/json",
+      "description": "Every published case study, featured ones first.",
+      "fields": {
+        "updated": "When the site was last built (ISO 8601).",
+        "source": "The human-readable page this data mirrors.",
+        "projects[].title": "Case study title.",
+        "projects[].subtitle": "Subtitle shown on the case study page.",
+        "projects[].client": "Client name as published.",
+        "projects[].industry": "Client industry as published.",
+        "projects[].headline": "Short title shown on the case study card.",
+        "projects[].result_summary": "One-line result shown on the case study card; null if none.",
+        "projects[].challenge": "The client's challenge.",
+        "projects[].solution": "What was delivered.",
+        "projects[].results": "Outcome as published.",
+        "projects[].services": "Work items listed under 'What we did'.",
+        "projects[].technologies": "Technologies listed on the case study page.",
+        "projects[].url": "Case study page."
+      }
+    },
+    {
+      "name": "jobs",
+      "url": {{ "/agent/jobs.json" | absolute_url | jsonify }},
+      "type": "application/json",
+      "description": "Roles currently listed on the careers page. An empty jobs array means no roles are listed.",
+      "fields": {
+        "updated": "When the site was last built (ISO 8601).",
+        "source": "The human-readable page this data mirrors.",
+        "jobs[].title": "Role title.",
+        "jobs[].type": "Employment type as published.",
+        "jobs[].description": "Role description.",
+        "jobs[].requirements": "Requirements shown on the careers page.",
+        "jobs[].apply_url": "Where to apply."
+      }
+    },
+    {
+      "name": "contact",
+      "url": {{ "/contact/" | absolute_url | jsonify }},
+      "type": "text/html",
+      "description": "Contact page with a message form, for a person to use."
+    },
+    {
+      "name": "llms.txt",
+      "url": {{ "/llms.txt" | absolute_url | jsonify }},
+      "type": "text/plain",
+      "description": "Markdown overview of the company with links to services, case studies and key pages."
+    }
+  ]
+}

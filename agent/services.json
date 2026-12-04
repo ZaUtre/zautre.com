@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /agent/services.json
+sitemap: false
+---
+{%- comment -%} Same source and order as services.md: site.services sorted by `order`. {%- endcomment -%}
+{%- assign services = site.services | sort: "order" -%}
+{%- assign none = "" | split: "" -%}
+{
+  "updated": {{ site.time | date_to_xmlschema | jsonify }},
+  "source": {{ "/services/" | absolute_url | jsonify }},
+  "services": [
+{%- for s in services %}
+    {
+      "title": {{ s.title | jsonify }},
+      "subtitle": {{ s.subtitle | jsonify }},
+      "summary": {{ s.summary | jsonify }},
+      "description": {{ s.description | default: s.excerpt | strip_html | normalize_whitespace | jsonify }},
+      "benefits": {{ s.benefits | default: none | jsonify }},
+      "technologies": {{ s.technologies | default: none | jsonify }},
+      "url": {{ s.url | absolute_url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ]
+}

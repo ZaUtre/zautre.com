@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /agent/projects.json
+sitemap: false
+---
+{%- comment -%}
+  Same source and order as projects.md: featured case studies first, then the
+  rest. Only fields the case-study page or card already renders.
+{%- endcomment -%}
+{%- assign featured = site.projects | where: "featured", true -%}
+{%- assign rest = site.projects | where_exp: "p", "p.featured != true" -%}
+{%- assign projects = featured | concat: rest -%}
+{%- assign none = "" | split: "" -%}
+{
+  "updated": {{ site.time | date_to_xmlschema | jsonify }},
+  "source": {{ "/projects/" | absolute_url | jsonify }},
+  "projects": [
+{%- for p in projects %}
+    {
+      "title": {{ p.title | jsonify }},
+      "subtitle": {{ p.subtitle | jsonify }},
+      "client": {{ p.client | jsonify }},
+      "industry": {{ p.industry | jsonify }},
+      "headline": {{ p.card_title | default: p.title | jsonify }},
+      "result_summary": {{ p.card_result | jsonify }},
+      "challenge": {{ p.challenge | jsonify }},
+      "solution": {{ p.solution | jsonify }},
+      "results": {{ p.results | jsonify }},
+      "services": {{ p.services | default: none | jsonify }},
+      "technologies": {{ p.technologies | default: none | jsonify }},
+      "url": {{ p.url | absolute_url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ]
+}
