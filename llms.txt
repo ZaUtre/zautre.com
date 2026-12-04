@@ -1,0 +1,55 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  Plain-markdown summary of the site for AI assistants. Everything here is
+  read from _config.yml, page front matter, the collections and _data, so it
+  cannot drift from the site. Do not hard-code copy in this file.
+{%- endcomment -%}
+{%- assign services = site.services | sort: "order" -%}
+{%- assign home = site.pages | where: "layout", "home" | first -%}
+# {{ site.title }}
+
+> {{ site.description | strip_newlines | strip }}
+
+{{ site.tagline }}
+
+## Services
+{% for s in services %}
+- [{{ s.title }}]({{ s.url | absolute_url }}): {{ s.summary | default: s.excerpt | strip_html | normalize_whitespace }}
+{%- endfor %}
+
+## Selected case studies
+{% for id in home.showcase -%}
+{%- assign p = site.projects | where: "slug", id | first -%}
+{%- if p -%}
+{%- assign client = p.client | split: " (" | first %}
+- [{% if client %}{{ client }}: {% endif %}{{ p.card_title | default: p.title }}]({{ p.url | absolute_url }}){% if p.card_result %}: {{ p.card_result }}{% endif %}
+{%- endif -%}
+{%- endfor %}
+- [All case studies]({{ "/projects/" | absolute_url }})
+
+## Key pages
+{% assign paths = site.header_pages | push: "contact.md" -%}
+{%- for path in paths -%}
+{%- assign pg = site.pages | where: "path", path | first -%}
+{%- if pg %}
+- [{{ pg.title }}]({{ pg.url | absolute_url }}){% if pg.description %}: {{ pg.description }}{% endif %}
+{%- endif -%}
+{%- endfor %}
+
+## Contact
+
+- Email: {{ site.email }}
+- Phone: {{ site.phone }}
+- Office: {{ site.address }}
+- Contact form: {{ "/contact/" | absolute_url }}
+
+## Machine-readable data
+
+- [Manifest]({{ "/agent.json" | absolute_url }}): company details, contact details and the list of JSON files below
+- [Services]({{ "/agent/services.json" | absolute_url }}): every service with its summary and URL
+- [Case studies]({{ "/agent/projects.json" | absolute_url }}): every case study with client, industry, challenge, solution and results
+- [Open roles]({{ "/agent/jobs.json" | absolute_url }}): the roles currently listed on the careers page

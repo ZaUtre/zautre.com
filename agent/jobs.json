@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /agent/jobs.json
+sitemap: false
+---
+{%- comment -%}
+  Mirrors the "Open roles" list in careers.md: every entry of _data/jobs.yml,
+  the first three requirements, and the same apply link logic.
+{%- endcomment -%}
+{
+  "updated": {{ site.time | date_to_xmlschema | jsonify }},
+  "source": {{ "/careers/" | absolute_url | jsonify }},
+  "jobs": [
+{%- for job in site.data.jobs %}
+    {%- capture apply_url -%}{% if job.link %}{{ job.link }}{% else %}/contact/?subject={{ 'Application: ' | append: job.title | uri_escape }}{% endif %}{%- endcapture %}
+    {%- assign reqs = "" | split: "" -%}
+    {%- for req in job.requirements limit:3 -%}{%- assign reqs = reqs | push: req -%}{%- endfor %}
+    {
+      "title": {{ job.title | jsonify }},
+      "type": {{ job.type | jsonify }},
+      "description": {{ job.description | jsonify }},
+      "requirements": {{ reqs | jsonify }},
+      "apply_url": {{ apply_url | absolute_url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ]
+}
